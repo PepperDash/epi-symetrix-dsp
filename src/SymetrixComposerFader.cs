@@ -2,6 +2,7 @@
 using Crestron.SimplSharpPro.CrestronThread;
 using Crestron.SimplSharpPro.DeviceSupport;
 using PepperDash.Core;
+using PepperDash.Core.Logging;
 using PepperDash.Essentials.Core;
 using PepperDash.Essentials.Core.Bridges;
 using PepperDash.Essentials.Plugin.SymetrixComposer.Config;
@@ -72,10 +73,10 @@ namespace PepperDash.Essentials.Plugin
             {
                 var scaledUserMinimum = FaderUtils.ScaleToUshortRange(UserMinumum, FaderMinumum, FaderMaximum);
                 var scaledUserMaximum = FaderUtils.ScaleToUshortRange(UserMaximum, FaderMinumum, FaderMaximum);
-                Debug.LogVerbose(this, "Volume: scaledUserMinimum = '{0}'; scaledUserMaximum = '{1}'", scaledUserMinimum, scaledUserMaximum);
+                this.LogVerbose("Volume: scaledUserMinimum = '{ScaledUserMinimum}'; scaledUserMaximum = '{ScaledUserMaximum}'", scaledUserMinimum, scaledUserMaximum);
 
                 _volume = FaderUtils.ScaleFromUshortRange(value, scaledUserMinimum, scaledUserMaximum);
-                Debug.LogVerbose(this, "Volume: _volume = '{0}'", _volume);
+                this.LogVerbose("Volume: _volume = '{Volume}'", _volume);
                 VolumeLevelFeedback.FireUpdate();
             }
         }
@@ -90,7 +91,7 @@ namespace PepperDash.Essentials.Plugin
             : base(key, config.Label)
         {
             Key = key;
-            Debug.LogVerbose(this, "Building...");
+            this.LogVerbose("Building...");
             Name = config.Label;
 
             VolumeControllerId = config.LevelControlId;
@@ -131,7 +132,7 @@ namespace PepperDash.Essentials.Plugin
             PermissionsFeedback = new IntFeedback(Key + "-Permissions", () => Permissions);
             FaderControlsFeedback = new IntFeedback(Key + "-FaderControls", () => FaderControls);
 
-            Debug.LogVerbose(this, "Adding myself to the Device Manager");
+            this.LogVerbose("Adding myself to the Device Manager");
             DeviceManager.AddDevice(this);
         }
 
@@ -139,7 +140,7 @@ namespace PepperDash.Essentials.Plugin
         /// Custom activate
         /// </summary>
         /// <returns></returns>
-        public override bool CustomActivate()
+        protected override bool CustomActivate()
         {
             Feedbacks = new FeedbackCollection<Feedback>
             {
@@ -152,7 +153,8 @@ namespace PepperDash.Essentials.Plugin
             };
 
             Feedbacks.RegisterForFeedbackText(this);
-            Feedbacks.ForEach(fb => fb.FireUpdate());
+            foreach (var fb in Feedbacks)
+                fb.FireUpdate();
             return base.CustomActivate();
         }
 

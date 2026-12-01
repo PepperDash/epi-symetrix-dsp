@@ -2,6 +2,7 @@
 using System.Text;
 using Crestron.SimplSharpPro.DeviceSupport;
 using PepperDash.Core;
+using PepperDash.Core.Logging;
 using PepperDash.Essentials.Core;
 using PepperDash.Essentials.Core.Bridges;
 using PepperDash.Essentials.Core.DeviceTypeInterfaces;
@@ -178,7 +179,7 @@ namespace PepperDash.Essentials.Plugin
         /// <param name="coms"></param>
         public SymetrixComposerDialer(string key, DialerConfig config, IBasicCommunication coms) : base(key)
         {
-            Debug.LogVerbose(this, "Building...");
+            this.LogVerbose("Building...");
             Coms = coms;
             UnitNumber = config.UnitNumber;
             CardSlot = config.CardSlot;
@@ -231,7 +232,7 @@ namespace PepperDash.Essentials.Plugin
             CallerIdNameFeedback =
                 new StringFeedback(Key + "-CallerIdName", () => string.Empty);
 
-            Debug.LogVerbose(this, "Adding myself to the Device Manager");
+            this.LogVerbose("Adding myself to the Device Manager");
             DeviceManager.AddDevice(this);
 
             IncomingCallFeedback.OutputChange += (sender, args) =>

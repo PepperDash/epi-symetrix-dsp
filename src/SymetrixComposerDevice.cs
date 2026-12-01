@@ -4,6 +4,7 @@ using System.Linq;
 using Crestron.SimplSharp;
 using Crestron.SimplSharpPro.DeviceSupport;
 using PepperDash.Core;
+using PepperDash.Core.Logging;
 using PepperDash.Essentials.Core;
 using PepperDash.Essentials.Core.Bridges;
 using PepperDash.Essentials.Core.Config;
@@ -59,7 +60,7 @@ namespace PepperDash.Essentials.Plugin
                     Coms.SendText("PUR\r");
             };
 
-            Debug.LogVerbose(this, "Device created");
+            this.LogVerbose("Device created");
 
             DeviceManager.AllDevicesActivated += (sender, args) =>
             {
@@ -71,14 +72,14 @@ namespace PepperDash.Essentials.Plugin
         private void PortGatherOnLineReceived(object sender, GenericCommMethodReceiveTextArgs args)
         {
             var response = args.Text;
-            Debug.LogVerbose("PortGatherOnLineReceived: response = {0}", response);
+            this.LogVerbose("PortGatherOnLineReceived: response = {Response}", response);
 
             try
             {
                 if (response.StartsWith("#"))
                 {
                     var controllerId = ParsingUtils.ParseControllerId(response);
-                    Debug.LogVerbose("PortGatherOnLineReceived: controllerId = {0}", controllerId);
+                    this.LogVerbose("PortGatherOnLineReceived: controllerId = {ControllerId}", controllerId);
                     if (controllerId == 0)
                         return;
 
@@ -102,12 +103,12 @@ namespace PepperDash.Essentials.Plugin
                 // TODO [ ] Verify dialer feedback
                 if (response.StartsWith("GSSYS"))
                 {
-                    Debug.LogVerbose(this, "[Symetrix DSP] Dialer GSSYS feedback processing not implemented");
+                    this.LogVerbose("Dialer GSSYS feedback processing not implemented");
                 }
             }
             catch (Exception ex)
             {
-                Debug.LogError(ex, this, "Exception in PortGatherOnLineReceived: {0}", ex.Message);
+                this.LogError(ex, "Exception in PortGatherOnLineReceived: {Message}", ex.Message);
             }
         }
 

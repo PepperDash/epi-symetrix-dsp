@@ -10,7 +10,7 @@ namespace PepperDash.Essentials.Plugin
     {
         public SymetrixComposerDeviceFactory()
         {
-            MinimumEssentialsFrameworkVersion = "2.29.0";
+            MinimumEssentialsFrameworkVersion = "3.0.0";
             TypeNames = new List<string> { "SymetrixDsp" };
         }
 

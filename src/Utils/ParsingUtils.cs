@@ -1,4 +1,5 @@
 using PepperDash.Core;
+using PepperDash.Core.Logging;
 
 namespace PepperDash.Essentials.Plugin.SymetrixComposer.Utils
 {
@@ -17,7 +18,7 @@ namespace PepperDash.Essentials.Plugin.SymetrixComposer.Utils
 
             var stringToParse = CleanResponse(response);
             var id = stringToParse.Split('=')[0];
-            Debug.LogVerbose("[Symetrix ParsingUtils] ParseControllerId: response-'{0}' id-'{1}'", response, id);
+            Debug.LogVerbose("[Symetrix ParsingUtils] ParseControllerId: response-'{Response}' id-'{Id}'", response, id);
 
             ushort result;
             return ushort.TryParse(id, out result) ? result : defaultResult;
@@ -39,7 +40,7 @@ namespace PepperDash.Essentials.Plugin.SymetrixComposer.Utils
                 return defaultResult;
 
             var result = segments[1];
-            Debug.LogVerbose("[Symetrix ParsingUtils] ParseVolume: response-'{0}' result-'{1}'", response, result);
+            Debug.LogVerbose("[Symetrix ParsingUtils] ParseVolume: response-'{Response}' result-'{Result}'", response, result);
 
             ushort volume;
             return ushort.TryParse(result, out volume) ? volume : defaultResult;
@@ -64,7 +65,7 @@ namespace PepperDash.Essentials.Plugin.SymetrixComposer.Utils
             if (!ushort.TryParse(segments[1], out muteResult))
                 return defaultResult;
 
-            Debug.LogVerbose("[Symetrix ParsingUtils] ParseState: response-'{0}' muteResult-'{1}'", response, muteResult);
+            Debug.LogVerbose("[Symetrix ParsingUtils] ParseState: response-'{Response}' muteResult-'{MuteResult}'", response, muteResult);
             return muteResult == ushort.MaxValue;
         }
 

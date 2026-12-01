@@ -1,5 +1,6 @@
 using System;
 using PepperDash.Core;
+using PepperDash.Core.Logging;
 
 namespace PepperDash.Essentials.Plugin.SymetrixComposer.Utils
 {
@@ -139,13 +140,13 @@ namespace PepperDash.Essentials.Plugin.SymetrixComposer.Utils
 
         public static Action<SymetrixComposerFader> UpdateVolumeControllerPosition(string response)
         {
-            Debug.LogVerbose("[Symetrix FaderUtils] UpdateVolumeControllerPosition: response = {0}", response);
+            Debug.LogVerbose("[Symetrix FaderUtils] UpdateVolumeControllerPosition: response = {Response}", response);
             return f => f.Volume = ParsingUtils.ParseVolume(response);
         }
 
         public static Action<SymetrixComposerFader> UpdateMuteControllerPosition(string response)
         {
-            Debug.LogVerbose("[Symetrix FaderUtils] UpdateMuteControllerPosition: response = {0}", response);
+            Debug.LogVerbose("[Symetrix FaderUtils] UpdateMuteControllerPosition: response = {Response}", response);
             return f => f.IsMuted = ParsingUtils.ParseState(response);
         }
     }
